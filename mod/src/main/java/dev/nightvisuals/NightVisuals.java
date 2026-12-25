@@ -35,12 +35,12 @@ public class NightVisuals implements ClientModInitializer {
    case 1 -> String.format(Locale.ROOT,"XYZ  %.0f / %.0f / %.0f",m.player.getX(),m.player.getY(),m.player.getZ());
    case 2 -> java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"));
    case 3 -> "Biome  "+m.world.getBiome(m.player.getBlockPos()).getKey().map(k->k.getValue().getPath()).orElse("unknown");
-   case 4 -> "Facing  "+m.player.getHorizontalFacing().getName();
+   case 4 -> "Facing  "+m.player.getHorizontalFacing().toString().toLowerCase(Locale.ROOT);
    case 7 -> m.getNetworkHandler()==null?"Ping  --":m.getNetworkHandler().getPlayerListEntry(m.player.getUuid())==null?"Ping  --":"Ping  "+m.getNetworkHandler().getPlayerListEntry(m.player.getUuid()).getLatency()+" ms";
    case 8 -> m.world.getRegistryKey().getValue().getPath();
    default -> "";};c.drawText(t,v,x,y,0xFFFFFFFF,true);y+=11;}
   if(enabled[5]){int bx=8,by=c.getScaledWindowHeight()-48;String[] k={"W","A","S","D"};boolean[] on={m.options.forwardKey.isPressed(),m.options.leftKey.isPressed(),m.options.backKey.isPressed(),m.options.rightKey.isPressed()};for(int j=0;j<4;j++){int xx=bx+(j==0?18:(j-1)*18),yy=by+(j==0?0:18);c.fill(xx,yy,xx+16,yy+16,on[j]?color:0xAA20202C);c.drawCenteredTextWithShadow(t,k[j],xx+8,yy+4,0xFFFFFFFF);}}
-  if(enabled[6]){int yy=c.getScaledWindowHeight()-65;for(var s:m.player.getArmorItems()){if(!s.isEmpty()){c.drawItem(s,8,yy);c.drawItemInSlot(t,s,8,yy);yy-=18;}}}
+  if(enabled[6]){int yy=c.getScaledWindowHeight()-65;for(int slot=36;slot<40;slot++){var s=m.player.getInventory().getStack(slot);if(!s.isEmpty()){c.drawItem(s,8,yy);c.drawItemInSlot(t,s,8,yy);yy-=18;}}}
  }
  static class Settings extends Screen{
   Settings(){super(Text.literal("Night Visuals"));}
