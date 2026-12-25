@@ -10,7 +10,7 @@ class Launcher : Form {
  Text="Night Visuals";ClientSize=new Size(780,480);BackColor=Color.FromArgb(12,12,20);ForeColor=Color.White;StartPosition=FormStartPosition.CenterScreen;
  Controls.Add(new Label{Text="NIGHT / VISUALS",Font=new Font("Segoe UI",28,FontStyle.Bold),AutoSize=true,Location=new Point(30,45),ForeColor=Color.MediumPurple});
  Controls.Add(status);
- Add("PLAY  •  OFFICIAL LAUNCHER",35,215,300,()=>{try{Process.Start(new ProcessStartInfo("shell:AppsFolder\\Microsoft.4297127D64EC6_8wekyb3d8bbwe!Minecraft",UseShellExecute=true));status.Text="Открывается официальный лаунчер. Выберите Fabric 1.21.11.";}catch{status.Text="Не найден Microsoft Store лаунчер. Откройте установленный Minecraft Launcher вручную.";}}); 
+ Add("PLAY  •  OFFICIAL LAUNCHER",35,215,300,()=>{try{Process.Start(new ProcessStartInfo("shell:AppsFolder\\Microsoft.4297127D64EC6_8wekyb3d8bbwe!Minecraft"){UseShellExecute=true});status.Text="Открывается официальный лаунчер. Выберите Fabric 1.21.11.";}catch{status.Text="Не найден Microsoft Store лаунчер. Откройте установленный Minecraft Launcher вручную.";}}); 
  Add("OPEN MODS FOLDER",35,275,300,()=>{Directory.CreateDirectory(mods);Process.Start(new ProcessStartInfo(mods){UseShellExecute=true});});
  Add("INSTALL BUILT MOD",390,215,300,Install);
  Add("OPEN CONFIG FOLDER",390,275,300,()=>{string p=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),".minecraft","config");Directory.CreateDirectory(p);Process.Start(new ProcessStartInfo(p){UseShellExecute=true});});
